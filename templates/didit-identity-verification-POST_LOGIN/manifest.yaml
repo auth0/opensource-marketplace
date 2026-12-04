@@ -1,0 +1,68 @@
+id: 'ace7e08d-9fec-4405-a13a-cb0e2511789e'
+name: 'Verify user identity with Didit'
+public: true
+description: 'Ask users to verify their identity with Didit at sign-up, at first login, or when an application requires it. The Action checks the signed verified_claims ID token Didit returns, stores the result in app_metadata.didit_idv and lets the login through, denies it or flags the user, as you choose. Works with Didit identity verification (KYC), KYC with AML screening, and age verification workflows.'
+triggers:
+    - 'POST_LOGIN'
+runtime: 'node22'
+modules: []
+sourceUrl: 'https://github.com/auth0/opensource-marketplace/blob/main/templates/didit-identity-verification-POST_LOGIN'
+useCases:
+    - 'ACCESS_CONTROL'
+    - 'ENRICH_PROFILE'
+secrets:
+    - label: 'DIDIT_CLIENT_ID'
+      defaultValue: 'replace-with-your-didit-client-id'
+    - label: 'DIDIT_CLIENT_SECRET'
+      defaultValue: 'replace-with-your-didit-client-secret'
+    - label: 'DIDIT_IDV_BASE'
+      defaultValue: 'https://apx.didit.me/auth/idv'
+    - label: 'DIDIT_VERIFY_WHEN'
+      defaultValue: 'until_verified'
+    - label: 'DIDIT_FIRST_LOGIN_SINCE'
+      defaultValue: 'replace-with-the-install-date-in-iso-8601'
+    - label: 'DIDIT_VERIFICATION_TYPE'
+      defaultValue: 'full_kyc'
+    - label: 'DIDIT_ON_DECLINE'
+      defaultValue: 'deny'
+notes: |
+    **Before you start**
+
+    You need a Didit identity verification client: a client ID, a client secret
+    and the redirect URI `https://{yourAuth0Domain}/continue` (one per Auth0
+    domain, including custom domains), linked to the Didit workflow users go
+    through. Contact [support@didit.me](mailto:support@didit.me) to get one.
+
+    **Secrets**
+
+    * `DIDIT_CLIENT_ID` - the client ID of your Didit identity verification client.
+    * `DIDIT_CLIENT_SECRET` - its client secret.
+    * `DIDIT_IDV_BASE` - Didit's identity verification URL. Keep the default:
+      the Action accepts only `https://apx.didit.me/auth/idv`.
+    * `DIDIT_VERIFY_WHEN` - which logins ask the user to verify:
+      `until_verified` (every login until verified), `first_login` (sign-up
+      and first login of new users), or `app_required` (only applications whose
+      metadata has `DIDIT_IDV_REQUIRED` set to `true`, for step-up). Any other
+      value denies logins with `didit_idv_configuration_error`.
+    * `DIDIT_FIRST_LOGIN_SINCE` - optional, used with `first_login`: users
+      created on or after this ISO 8601 date and time (for example
+      `2026-12-01T00:00:00Z`) must verify; set it to the install time. Left
+      at its default, a user counts as new at their first Auth0 login. New
+      users are asked at every login until they are verified.
+    * `DIDIT_VERIFICATION_TYPE` - match the workflow linked to your client:
+      `full_kyc` (ID document, liveness and face match), `kyc_aml` (the same
+      plus AML screening) or `age_only`. KYC workflows also check that the name
+      on the document matches the Auth0 user's name, when the user has one.
+    * `DIDIT_ON_DECLINE` - `deny` denies the login when a verification is
+      declined, in review or not finished; `flag` lets the login through and
+      adds the status claim.
+
+    **Result**
+
+    The result is stored in `app_metadata.didit_idv` (`status`, `session_id`,
+    `checked_at`, `policy`) and sent to applications in the
+    `https://didit.me/idv_status` ID token claim: `verified`, `declined`,
+    `in_review` or `not_completed`. Denied logins return
+    `error_description` values starting with `didit_idv_`.
+
+    Documentation: [Okta, Auth0 and OpenID Connect identity verification](https://docs.didit.me/integration/engines/okta-auth0-idv).
