@@ -1,23 +1,48 @@
 # Auth0 Marketplace
 
-The Auth0 `opensource-marketplace` repo is the open source home for the listings on the [Auth0 Marketplace](https://marketplace.auth0.com). It is the source of truth for every type of listing, built by Auth0, our partners, and the community.
+The `opensource-marketplace` repository is the open source home of the listings on the [Auth0 Marketplace](https://marketplace.auth0.com). It is the source of truth for every listing, whether built by Auth0, our partners, or the community.
+
+## Table of Contents
+
+- [Listings](#listings)
+- [Ownership](#ownership)
+- [Getting Started](#getting-started)
+- [Partners](#partners)
+- [Community](#community)
+- [Feedback](#feedback)
 
 ## Listings
 
-The [Auth0 Marketplace](https://marketplace.auth0.com) helps you find and add listings that extend Auth0. This repo holds the source for all of them.
+This repository contains two kinds of listings:
 
-- `templates/` holds listings with code, such as Action templates.
-- `integrations/` holds listings without code, such as SSO, social connections, log streaming, enterprise connections, and guides.
+- `templates/` contains listings with code, such as Action templates.
+- `integrations/` contains listings without code, such as SSO, social connections, log streaming, SMS providers, enterprise connections, and guides.
 
-Each listing has its own folder with a `manifest.yaml`, a `README.md`, and its logo and images. Create new listings with the generator (`npm run new`) and check them with `npm run validate`. The [Contribution Guide](./CONTRIBUTING.md) explains both.
+Each listing has its own folder with a `manifest.yaml`, a `README.md`, a logo, and any images.
+
+## Ownership
+
+Each listing is owned by Auth0, a partner, or the community. Auth0 reviews every pull request before it is merged. See [Ownership](./CONTRIBUTING.md#ownership) for details.
+
+## Getting Started
+
+Prerequisites: [Node.js](https://nodejs.org) 22 and npm.
+
+```sh
+npm install        # Install the dependencies
+npm run new        # Create a new listing
+npm run validate   # Check your changes
+```
+
+The [Contribution Guide](./CONTRIBUTING.md) explains each step.
 
 ## Partners
 
-Partners own and maintain their listings. Create an account on the [Auth0 Marketplace Partner Portal](https://partners.marketplace.auth0.com) to get started. See [Contributing as a partner](./CONTRIBUTING.md#contributing-as-a-partner).
+Partners own and maintain their listings. To get started, please create an account on the [Auth0 Marketplace Partner Portal](https://partners.marketplace.auth0.com). See [Contributing as a Partner](./CONTRIBUTING.md#contributing-as-a-partner).
 
 ## Community
 
-Anyone can contribute, no account needed. Auth0 reviews every pull request, but does not maintain community listings. See [Contributing as a community member](./CONTRIBUTING.md#contributing-as-a-community-member).
+Anyone may contribute, and no account is required. Auth0 reviews every pull request but does not maintain community listings. See [Contributing as a Community Member](./CONTRIBUTING.md#contributing-as-a-community-member).
 
 ## Feedback
 
