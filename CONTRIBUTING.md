@@ -18,6 +18,7 @@ Before you start, please read:
   - [Field limits](#field-limits)
 - [Contributing as a partner](#contributing-as-a-partner)
 - [Contributing as a community member](#contributing-as-a-community-member)
+- [Unpublishing a listing](#unpublishing-a-listing)
 - [Pull request rules](#pull-request-rules)
 - [Reporting issues](#reporting-issues)
 
@@ -52,7 +53,7 @@ Listings and partners have permanent IDs in `manifest.yaml`. They are set once a
 | --- | --- | --- |
 | `integration.id` | The listing itself | The generator, when you create the listing |
 | `catalogId` | The listing's entry in the Marketplace catalog | The generator, when you create the listing |
-| `partnerId` | The partner that owns the listing. It must exist in `partners/handles.yml` | Auth0, when it verifies the partner |
+| `partnerId` | The partner that owns the listing. It must exist in `partners/handles.yml` | You. Auth0 gives you this ID when it verifies your partner account |
 
 Don't edit, reuse, or copy an ID from another listing. The validator fails the pull request if an ID changes.
 
@@ -138,9 +139,10 @@ Choose 1 to 3 categories from this list. Other values fail validation.
 Partners own and maintain their listings. To set this up:
 
 1. **Create a partner account.** Sign up on the [Auth0 Marketplace Partner Portal](https://partners.marketplace.auth0.com) with your work email. Add your company details and the GitHub handles that are allowed to contribute on your behalf.
-2. **Get verified.** Once Auth0 verifies your account, you receive your partner ID. Auth0 adds your partner ID and GitHub handles to `partners/handles.yml`. This happens once, and only Auth0 can change this file.
-3. **Create your listing** with the generator (see [Using the generator](#using-the-generator)).
-4. **Add your partner ID to the manifest.** In `manifest.yaml`, set:
+2. **Get verified.** Once Auth0 verifies your account, your partner ID is shown on your Profile page in the Partner Portal.
+3. **Add yourself to `partners/handles.yml`.** Add your partner ID and GitHub handles to this file. You can do this in the same pull request as your listing, or in a separate one.
+4. **Create your listing** with the generator (see [Using the generator](#using-the-generator)).
+5. **Add your partner ID to the manifest.** Every partner listing needs a `partnerId`. In `manifest.yaml`, set:
 
     ```yaml
     ownership: partner
@@ -149,7 +151,7 @@ Partners own and maintain their listings. To set this up:
 
     The validator fails if `partnerId` is missing or isn't listed in `partners/handles.yml`.
 
-5. **Open a pull request.** Because you opened it from a registered handle, only Auth0 needs to approve it.
+6. **Open a pull request.** Because you opened it from a registered handle, only Auth0 needs to approve it.
 
 When someone else opens a pull request that changes your listing, GitHub asks your registered handles to review it. It can't be merged until you approve it, and then Auth0 approves it.
 
@@ -165,6 +167,20 @@ Anyone can contribute, no account needed.
 6. **Open a pull request.** Auth0 reviews it. If you changed a partner-owned listing, the partner must approve it too.
 
 Community listings are reviewed and approved by Auth0, but Auth0 does not commit to maintaining them.
+
+## Unpublishing a listing
+
+To remove a listing from the Marketplace, don't delete its folder. Set `published: false` instead.
+
+1. **Set the flag.** In the listing's `manifest.yaml`, add:
+
+    ```yaml
+    published: false
+    ```
+
+2. **Open a pull request** with this change and say why the listing is being unpublished.
+3. **Partner approves.** For a partner-owned listing, the partner must approve the pull request.
+4. **Auth0 reviews and approves.** Once Auth0 approves and merges it, the listing is removed from the Marketplace.
 
 ## Pull request rules
 
