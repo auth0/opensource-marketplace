@@ -15,7 +15,7 @@ The `opensource-marketplace` repository is the open source home of the listings 
 
 This repository contains two kinds of listings:
 
-- `templates/` contains listings with code, such as Action templates.
+- `templates/` contains listings with code.
 - `integrations/` contains listings without code, such as SSO, social connections, log streaming, SMS providers, enterprise connections, and guides.
 
 Each listing has its own folder with a `manifest.yaml`, a `README.md`, a logo, and any images.

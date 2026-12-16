@@ -40,7 +40,7 @@ Each listing keeps all of its files, including code, logo, and images, in its ow
 
 ## Identifiers
 
-Each listing has permanent identifiers in its `manifest.yaml` file. These identifiers **must never change**, even if the listing is renamed, moved, or transferred.
+Each listing has permanent identifiers in its `manifest.yaml` file. These identifiers **must never change**.
 
 | Field | Description | Source |
 | --- | --- | --- |
@@ -117,11 +117,11 @@ Each listing must have one to three of the following categories:
 
 | Field | Requirement |
 | --- | --- |
-| `name` | 63 characters max |
-| `shortDescription` | 65 characters max |
-| `description` | Markdown, up to 2 paragraphs, in non-technical language |
-| `urlSlug` | Lowercase letters, numbers, and hyphens. Unique across the repo |
-| `gallery` | None, or exactly 3 value propositions. Each has a title (about 40 characters) and a description (2 sentences max). Images are optional and go in `media/` |
+| `name` | A maximum of 25 characters. |
+| `shortDescription` | A maximum of 65 characters. |
+| `description` | Markdown, with a maximum of two paragraphs, written in non-technical language. |
+| `urlSlug` | Lowercase letters, numbers, and hyphens only. It must be unique across the repository. |
+| `gallery` | Either omitted or exactly three value propositions. Each has a title of about 40 characters and a description of no more than two sentences. Images are optional and must be placed in `media/`. |
 
 ## Contributing as a Partner
 
@@ -140,7 +140,7 @@ Partners own and maintain their listings. To contribute as a partner:
 
 6. **Open a pull request** from your fork. Auth0 will review and merge it.
 
-When another contributor changes your listing, a bot will comment on the pull request and mention your registered handles. To respond, post one of the following commands as the first line of a comment:
+When someone changes your listing, a bot comments on the pull request and mentions your registered handles. To respond, post one of the following commands as the first line of a comment:
 
 - `/approve`: Approves the changes.
 - `/reject`: Rejects the changes.
