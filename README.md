@@ -1,23 +1,23 @@
 # Auth0 Marketplace
 
-The Auth0 `opensource-marketplace` repo is the open source home for integrations listed on the [Auth0 Marketplace](https://marketplace.auth0.com). It holds the code for every type of integration, built by Auth0, our partners, and the community.
+The Auth0 `opensource-marketplace` repo is the open source home for the listings on the [Auth0 Marketplace](https://marketplace.auth0.com). It is the source of truth for every type of listing, built by Auth0, our partners, and the community.
 
-## Integrations
+## Listings
 
-The [Auth0 Marketplace](https://marketplace.auth0.com) helps you find and add integrations that extend Auth0. This repo will hold the source for all of them.
+The [Auth0 Marketplace](https://marketplace.auth0.com) helps you find and add listings that extend Auth0. This repo holds the source for all of them.
 
-- `templates/` holds items with code, such as Action templates.
-- `integrations/` holds items without code, such as SSO, social connections, log streaming, SMS providers, enterprise connections, and guides.
+- `templates/` holds listings with code, such as Action templates.
+- `integrations/` holds listings without code, such as SSO, social connections, log streaming, enterprise connections, and guides.
 
-Each item has its own folder with a `manifest.yaml`, a `README.md`, and its logo and images. Create new items with the generator (`npm run new`) and check them with `npm run validate`. The [Contribution Guide](./CONTRIBUTING.md) explains both.
+Each listing has its own folder with a `manifest.yaml`, a `README.md`, and its logo and images. Create new listings with the generator (`npm run new`) and check them with `npm run validate`. The [Contribution Guide](./CONTRIBUTING.md) explains both.
 
 ## Partners
 
-Partners own and maintain their integrations. Create an account on the [Auth0 Marketplace Partner Portal](https://partners.marketplace.auth0.com) to get started. See [Contributing as a partner](./CONTRIBUTING.md#contributing-as-a-partner).
+Partners own and maintain their listings. Create an account on the [Auth0 Marketplace Partner Portal](https://partners.marketplace.auth0.com) to get started. See [Contributing as a partner](./CONTRIBUTING.md#contributing-as-a-partner).
 
 ## Community
 
-Anyone can contribute, no account needed. Auth0 reviews every pull request, but does not maintain community items. See [Contributing as a community member](./CONTRIBUTING.md#contributing-as-a-community-member).
+Anyone can contribute, no account needed. Auth0 reviews every pull request, but does not maintain community listings. See [Contributing as a community member](./CONTRIBUTING.md#contributing-as-a-community-member).
 
 ## Feedback
 
